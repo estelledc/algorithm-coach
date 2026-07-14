@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Install the same skill source for Codex and Claude Code via safe symlinks."""
+"""Install the same skill source for Codex/TRAE and Claude Code via safe symlinks."""
 
 from __future__ import annotations
 
@@ -46,7 +46,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--runtime",
         choices=("both", "codex", "claude"),
         default="both",
-        help="安装目标，默认同时安装 Codex 与 Claude Code",
+        help="安装目标；默认安装 .agents 与 Claude Code 入口，.agents 可供 Codex/TRAE 加载",
     )
     parser.add_argument("--home", type=Path, default=Path.home(), help=argparse.SUPPRESS)
     parser.add_argument("--dry-run", action="store_true", help="只显示动作，不写入")

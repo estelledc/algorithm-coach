@@ -3,7 +3,7 @@ name: algorithm-coach
 description: |
   本地算法面试训练与掌握验证教练。Use when the user asks `/algorithm-coach`,
   “练算法题/刷题但不要直接给答案/下一题/给分级提示/复盘这道题/查看算法掌握度/到期复习”，
-  or wants Codex/Claude Code to coach rather than solve an algorithm interview problem.
+  or wants Codex, Claude Code, or TRAE to coach rather than solve an algorithm interview problem.
   The skill runs deterministic local selection and Python tests, guides Socratic reasoning,
   records attempt evidence, and schedules delayed transfer practice. Do not trigger merely
   because the user asks for a direct solution or a normal code review without a learning goal.

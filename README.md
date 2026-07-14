@@ -1,6 +1,6 @@
 # Algorithm Coach
 
-一个面向 Codex 与 Claude Code 的本地算法面试教练。它不替你快速产出题解，而是训练并验证这条完整链路：
+一个面向 Codex、Claude Code 与 TRAE CN 的本地算法面试教练。它不替你快速产出题解，而是训练并验证这条完整链路：
 
 ```text
 澄清约束 → 暴力解 → 找重复工作 → 建立不变量 → 编码 → 自造反例 → 复杂度 → 延迟迁移
@@ -14,14 +14,14 @@
 
 - Skill、确定性 CLI、题库和测试需要独立版本与 CI。
 - 个人 attempt 和掌握画像不应绑定某个笔记仓库或插件缓存。
-- Codex 与 Claude Code 可以共享同一个 skill 源码和状态目录。
+- Codex、Claude Code 与 TRAE CN 可以共享同一个 skill 源码和状态目录。
 - 后续可以单独演进题库、状态 schema、评测和插件分发，而不污染宿主项目。
 
 唯一 skill 源码位于 [`skills/algorithm-coach/`](skills/algorithm-coach/SKILL.md)。`.codex-plugin/` 与 `.claude-plugin/` 只是分发清单，不复制实现。
 
 ## 安装
 
-直接安装保留简洁调用名：Codex 使用 `$algorithm-coach`，Claude Code 使用 `/algorithm-coach`。
+直接安装保留简洁调用名：Codex 使用 `$algorithm-coach`，Claude Code 使用 `/algorithm-coach`。TRAE CN 从同一个 `.agents/skills` 入口加载 Skill，通过自然语言显式点名使用。
 
 ```bash
 git clone https://github.com/estelledc/algorithm-coach.git
@@ -32,14 +32,16 @@ python3 scripts/install.py
 
 安装器会把同一个 skill 目录链接到：
 
-- Codex：`~/.agents/skills/algorithm-coach`
+- Codex / TRAE CN：`~/.agents/skills/algorithm-coach`
 - Claude Code：`~/.claude/skills/algorithm-coach`
 
 它不会覆盖已有文件或不同来源的 symlink。移动 clone 后需要重新安装。安装器目前主要验证 macOS/Linux 的 symlink 工作流；Windows 状态路径已定义，但安装方式仍待实机验证。
 
+TRAE CN 需要在“设置 → 技能与命令”中开启“启用 `.agents` 技能目录”。确认列表中出现 `algorithm-coach` 后，直接说“使用 algorithm-coach skill 开始下一道算法面试训练，不要直接给答案”。Skill 与 Slash Command 是两个入口；本项目没有额外创建 TRAE `/` 命令。
+
 若要开发 Claude Code 插件，在仓库根目录执行 `claude --plugin-dir .`；插件模式下命令带命名空间。
 
-官方依据：[Codex Skills](https://developers.openai.com/codex/skills)、[Claude Code Skills](https://code.claude.com/docs/en/slash-commands)、[Claude Code Plugins](https://code.claude.com/docs/en/plugins)。
+官方依据：[Codex Skills](https://developers.openai.com/codex/skills)、[Claude Code Skills](https://code.claude.com/docs/en/slash-commands)、[Claude Code Plugins](https://code.claude.com/docs/en/plugins)、[TRAE Agent Skills](https://www.trae.ai/blog/trae_tutorial_0115)。
 
 ## 开始训练
 
@@ -47,6 +49,12 @@ python3 scripts/install.py
 
 ```text
 用 algorithm-coach 开始下一道算法面试训练，不要直接给答案。
+```
+
+在 TRAE CN 中建议显式说：
+
+```text
+使用 algorithm-coach skill 开始 v0.2 真人训练。使用 Python，不透露算法模式，不代写核心代码。
 ```
 
 也可以直接使用确定性 CLI：
@@ -83,7 +91,7 @@ python3 skills/algorithm-coach/scripts/coach.py due
 - Linux：`${XDG_DATA_HOME:-~/.local/share}/algorithm-coach`
 - Windows：`%LOCALAPPDATA%/algorithm-coach`
 
-状态不写进 skill、插件缓存或当前业务仓库。CLI 使用原子文件替换，但当前没有跨进程锁；不要让两个 Agent 同时写同一状态目录。
+状态不写进 skill、插件缓存或当前业务仓库。CLI 使用原子文件替换，但当前没有跨进程锁；不要让 Codex、Claude Code 或 TRAE CN 同时写同一状态目录。
 
 ## 掌握证据
 
