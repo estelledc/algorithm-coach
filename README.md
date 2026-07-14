@@ -8,7 +8,7 @@
 
 当前状态：`Prototype v0.1.0`、公开 MIT、`learning outcome pending`。
 
-当前版本是 A0 产品原型：运行时只依赖 Python 标准库，包含 6 道原创练习、分级提示、本地判题、双轴画像和到期复习。它不是在线 Judge，也不是安全代码沙箱。公开仓库位于 [estelledc/algorithm-coach](https://github.com/estelledc/algorithm-coach)。
+当前版本是 A0 产品原型：运行时只依赖 Python 标准库，包含 6 道原创练习、分级提示、本地判题、双轴画像和到期复习。它不是在线 Judge，也不是安全代码沙箱。访问 [GitHub Pages 使用指南](https://estelledc.github.io/algorithm-coach/)，或查看公开仓库 [estelledc/algorithm-coach](https://github.com/estelledc/algorithm-coach)。
 
 ## 为什么是独立仓库
 
@@ -120,7 +120,7 @@ make check
 
 `make check` 覆盖仓库结构、可移植性、CLI smoke 和 pytest。Agent 行为仍需独立前向测试，例如“首次开题不泄露标签”和“用户索要代码时不越过教练门禁”。
 
-研究依据见 [`docs/research/techspar.md`](docs/research/techspar.md)，可执行训练平台对标见 [`docs/research/open-source-benchmarks.md`](docs/research/open-source-benchmarks.md)，有限版本门见 [`docs/roadmap.md`](docs/roadmap.md)，未来 GitHub Pages 约束见 [`docs/site-brief.md`](docs/site-brief.md)。页面会等到真实训练、隔日迁移和跨 Agent 验证完成后再实现。
+研究依据见 [`docs/research/techspar.md`](docs/research/techspar.md)，可执行训练平台对标见 [`docs/research/open-source-benchmarks.md`](docs/research/open-source-benchmarks.md)，有限版本门见 [`docs/roadmap.md`](docs/roadmap.md)，GitHub Pages 双轨版本约束见 [`docs/site-brief.md`](docs/site-brief.md)。当前 `Site 0.0.1` 只展示可复验工程事实和使用方法；证据完整的 `Site 1.0.0` 仍需等待真人训练、隔日迁移和跨 Agent 验证。
 
 ## 安全与版权边界
 
