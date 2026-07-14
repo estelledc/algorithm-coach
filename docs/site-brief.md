@@ -1,14 +1,17 @@
 # GitHub Pages Brief
 
-## 发布前提
+## 双轨版本策略
 
-这不是当前实现任务。只有 [`roadmap.md`](roadmap.md) 的 v0.1-v0.5 全部通过，才开始页面代码和 Pages workflow。
+页面版本与产品版本独立：
 
-页面服务于一个判断：Algorithm Coach 是否真的保护了独立思考，并留下了可迁移的掌握证据。它不是“AI 解题器”宣传页。
+- `Site 0.0.x`：公开安装入口、工程证据与限制说明。允许在产品验证完成前发布，但必须显示 `Product Prototype v0.1.0` 和 `Learning outcome pending`。
+- `Site 1.0.0`：证据完整展示。只有 [`roadmap.md`](roadmap.md) 的 v0.1-v0.5 全部通过后才能发布。
+
+页面服务于一个判断：Algorithm Coach 是否保护独立思考，并留下可迁移的掌握证据。早期站点只能说明设计目标和可复验工程事实，不是“AI 解题器”宣传页，也不能提前回答真人效果问题。
 
 ## 与 Jason Hub 的关系
 
-参考 [Jason Hub](https://estelledc.github.io/) 当前的暖色 editorial 语言和 “Evidence over adjectives” 原则，但不复制过时页面代码。未来实现应记录所复用设计 token 的版本，并保留 `← Jason Hub` 返回入口。
+参考 [Jason Hub](https://estelledc.github.io/) 当前的暖色 editorial 语言和 “Evidence over adjectives” 原则。`Site 0.0.1` 固定复用 Jason DS v2.2.0，来源提交为 `981a5b3d9273f874e30b5bcdc4f71a7201b55aed`，并保留 `← Jason Hub` 返回入口；本轮不修改 Jason Hub。
 
 建议视觉约束：
 
@@ -21,9 +24,9 @@
 ## 信息架构
 
 1. **Hero**：中文价值主张、英文短摘要、真实状态标签、安装与 GitHub 入口。
-2. **Proof rail**：CI、真人 session、隔日迁移、Codex/Claude Code 一致性的可点击证据；没有证据的指标不占位。
+2. **Proof rail**：CI、测试、公开许可证与安装入口的可点击证据；真人 session、隔日迁移和跨 Agent 一致性在获得证据前明确标记为 pending。
 3. **Core loop**：`独立尝试 → 分级提示 → 自我解释 → 代码验证 → 错因复盘 → 掌握更新 → 延迟迁移`。
-4. **Agent support**：两端安装、调用、共享状态契约与隐私边界。
+4. **Agent support**：Codex、Claude Code 与 TRAE CN 的安装、调用、共享状态契约与隐私边界。
 5. **Product decisions**：默认不直接给答案、提示逐级解锁、代码正确与思维掌握分开评价、LLM 自评不替代 runner。
 6. **Evidence**：直达源码、测试、schema、CI 与公开脱敏训练证据。
 7. **Limitations**：样本量、题目与语言覆盖、runner 边界、Agent 评价误差和“一题成功不等于掌握”。
@@ -41,6 +44,14 @@
 每个数字都要给范围、分母和证据链接。学习效果必须区分当场解出、当场解释、延迟回忆和相似题迁移。状态同时使用文字与视觉，不只依赖颜色。
 
 AI 协作说明：用户负责目标、真实训练和最终判断；Agent 负责提问、结构化反馈、工具执行与状态维护。
+
+## Site 0.0.1 发布内容
+
+- 单页静态 HTML/CSS，不增加前端框架或运行时依赖。
+- 页面展示 `Site 0.0.1`、`Product Prototype v0.1.0` 与 `Learning outcome pending`。
+- 公开完整安装步骤、三种 Agent 的启动方式、45–60 分钟训练方法与隔日迁移要求。
+- 公开 6 道原创题、Python runner、非沙箱、状态不支持并发写入等限制。
+- Git 标签使用 `site-v0.0.1`，与产品标签隔离；线上验收成功后才创建 prerelease。
 
 ## 可访问性与上线门
 

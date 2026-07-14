@@ -4,7 +4,9 @@
 
 状态：`v0.1.0 engineering baseline complete`，`learning outcome pending`。
 
-固定顺序为 `v0.1 → v0.2 → v0.3 → v0.4 → v0.5 → v1.0`。每一轮只验证一个核心假设；版本、commit、测试和 Agent 运行次数都不能替代真人学习结果。`v0.5` 通过前不实现页面或 Pages workflow。
+产品验证固定顺序为 `v0.1 → v0.2 → v0.3 → v0.4 → v0.5 → v1.0`。每一轮只验证一个核心假设；版本、commit、测试和 Agent 运行次数都不能替代真人学习结果。
+
+站点采用独立版本线：`Site 0.0.x` 只承担安装说明、工程证据和限制披露，不提升产品版本，也不宣称学习效果；`Site 1.0.0` 仍须等待 v0.1-v0.5 的真人与跨 Agent 证据门全部通过。
 
 开源对标遵循 [`research/open-source-benchmarks.md`](research/open-source-benchmarks.md)：固定 commit 与许可证，先找真实缺口，再独立实现一个最小能力。开源项目的功能数量不会自动变成本项目 backlog。
 
@@ -21,7 +23,7 @@
 - [x] GitHub 仓库已创建；[Python 3.10 / 3.13 CI](https://github.com/estelledc/algorithm-coach/actions/workflows/ci.yml) 全绿。
 - [x] [`v0.1.0` prerelease](https://github.com/estelledc/algorithm-coach/releases/tag/v0.1.0) 可从干净 clone 复验。
 
-不创建 GitHub Pages；本阶段只保留 [`site-brief.md`](site-brief.md)。
+工程基线允许发布 `Site 0.0.x` GitHub Pages 作为公开入口，但页面必须持续展示 `learning outcome pending`，不能把 CI、测试数量或页面上线解释为用户掌握。
 
 ## v0.2.0：第一次真人完整训练
 
@@ -75,7 +77,7 @@
 - 若没有真实摩擦，明确记录“不增加功能”，只做干净 clone、安装和发布审计。
 - 不因“以后可能需要”引入 MCP、PyPI、Dashboard、数据库或多语言沙箱。
 
-## v1.0.0：GitHub Pages 发布
+## Product v1.0.0 / Site 1.0.0：证据完整发布
 
 进入条件：v0.1-v0.5 全部通过。
 
@@ -84,7 +86,7 @@
 - 不公开个人 attempt、答案、画像、本机路径或第三方受限内容。
 - 正确支持项目页 base path `/algorithm-coach/`。
 - 本地构建、链接、元数据、响应式与自动可访问性门禁通过。
-- GitHub Actions Pages 部署成功后，对 `https://estelledc.github.io/algorithm-coach/` 做 live smoke。
+- GitHub Actions Pages 部署成功后，对 `https://estelledc.github.io/algorithm-coach/` 做 live smoke；早期 Site 0.0.x 不改变这里的效果门槛。
 - 线上 URL、资源、GitHub 链接和安装入口均可访问后，才加入 README 并发布 `v1.0.0`。
 
 本地构建成功不等于已经上线；commit 时间、页面审阅时间也不等于效果验证时间。

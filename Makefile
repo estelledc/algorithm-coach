@@ -1,7 +1,7 @@
 PYTHON ?= python3
 COACH := skills/algorithm-coach/scripts/coach.py
 
-.PHONY: help install test smoke validate check
+.PHONY: help install test smoke validate site-check check
 
 help:
 	@$(PYTHON) $(COACH) --help
@@ -18,4 +18,7 @@ smoke:
 validate:
 	@$(PYTHON) scripts/validate_repo.py
 
-check: validate test smoke
+site-check:
+	@$(PYTHON) scripts/validate_site.py
+
+check: validate site-check test smoke

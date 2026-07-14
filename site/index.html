@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Algorithm Coach — 训练你重建解法</title>
+    <meta name="description" content="面向 Codex、Claude Code 与 TRAE CN 的本地算法面试教练：保护独立思考，用分级提示、代码验证和延迟迁移留下掌握证据。">
+    <link rel="canonical" href="https://estelledc.github.io/algorithm-coach/">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:site_name" content="Algorithm Coach">
+    <meta property="og:title" content="Algorithm Coach — Agent 不替你解题，而是训练你重建解法">
+    <meta property="og:description" content="公开 MIT 的本地算法面试训练 Skill。当前为 Product Prototype v0.1.0，学习效果仍待真人证据。">
+    <meta property="og:url" content="https://estelledc.github.io/algorithm-coach/">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Algorithm Coach — 训练你重建解法">
+    <meta name="twitter:description" content="分级提示、代码验证、错因复盘与延迟迁移；不默认泄露答案。">
+    <meta name="theme-color" content="#f6f6f3" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0e1014" media="(prefers-color-scheme: dark)">
+    <link rel="stylesheet" href="assets/jx/tokens.css">
+    <link rel="stylesheet" href="assets/jx/base.css">
+    <link rel="stylesheet" href="assets/jx/components.css">
+    <link rel="stylesheet" href="assets/site.css">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        "name": "Algorithm Coach",
+        "description": "面向 Codex、Claude Code 与 TRAE CN 的本地算法面试训练 Skill。",
+        "codeRepository": "https://github.com/estelledc/algorithm-coach",
+        "license": "https://opensource.org/license/mit",
+        "programmingLanguage": "Python",
+        "url": "https://estelledc.github.io/algorithm-coach/",
+        "version": "0.1.0"
+      }
+    </script>
+  </head>
+  <body>
+    <a class="jx-skip-link" href="#main-content">跳到主要内容</a>
+    <header class="jx-site-header">
+      <div class="jx-site-header__inner jx-container">
+        <a class="jx-site-header__identity" href="./" aria-label="Algorithm Coach 首页">
+          <strong>Algorithm Coach</strong><span>Local interview practice</span>
+        </a>
+        <nav class="jx-site-nav" aria-label="主要导航">
+          <div class="jx-site-nav__links">
+            <a href="#how-it-works">How it works</a>
+            <a href="#evidence">Evidence</a>
+            <a href="#install">Install</a>
+            <a href="#roadmap">Roadmap</a>
+          </div>
+          <a class="jx-action jx-action--secondary" href="https://github.com/estelledc/algorithm-coach">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="coach-hero jx-container" aria-labelledby="hero-title">
+        <div class="coach-hero__copy">
+          <p class="jx-eyebrow"><span>Algorithm interview practice</span><span class="jx-eyebrow__rule"></span></p>
+          <h1 id="hero-title">Agent 不替你解题，<br>而是训练你重建解法。</h1>
+          <p class="coach-hero__lede">一个运行在 Codex、Claude Code 与 TRAE CN 中的本地算法面试教练。它保护独立思考，把提示、代码结果与真正的掌握证据分开记录。</p>
+          <p class="coach-hero__en" lang="en">A local-first coaching skill that asks before it tells, verifies code with deterministic tests, and treats delayed reconstruction—not AI output—as evidence of learning.</p>
+          <div class="coach-hero__actions">
+            <a class="jx-action" href="#install">开始使用</a>
+            <a class="jx-action jx-action--secondary" href="https://github.com/estelledc/algorithm-coach">查看源码</a>
+          </div>
+          <div class="coach-statuses" aria-label="项目状态">
+            <span class="jx-chip" data-state="shipped">Site 0.0.1</span>
+            <span class="jx-chip" data-state="prototype">Product Prototype v0.1.0</span>
+            <span class="jx-chip" data-state="learning">Learning outcome pending</span>
+          </div>
+        </div>
+        <aside class="coach-manifesto" aria-label="项目原则">
+          <span class="coach-manifesto__index">AC / 001</span>
+          <p>答案不是终点，<br>可重建的思路才是。</p>
+          <dl>
+            <div><dt>默认行为</dt><dd>先问，再提示</dd></div>
+            <div><dt>事实来源</dt><dd>Runner + 用户回答</dd></div>
+            <div><dt>掌握门槛</dt><dd>延迟迁移</dd></div>
+          </dl>
+        </aside>
+      </section>
+
+      <section class="coach-proof-wrap" id="evidence" aria-labelledby="evidence-title">
+        <div class="jx-container">
+          <div class="coach-section-heading">
+            <p class="jx-eyebrow"><span>Evidence over adjectives</span><span class="jx-eyebrow__rule"></span></p>
+            <h2 id="evidence-title">当前能够证明什么</h2>
+            <p>这些是发布提交可以复验的工程事实，不是学习效果结论。</p>
+          </div>
+          <div class="jx-proof-rail coach-proof-rail">
+            <a href="https://github.com/estelledc/algorithm-coach/blob/main/LICENSE">
+              <span class="jx-proof-rail__label">License</span><strong class="jx-proof-rail__value">Public + MIT</strong>
+              <span class="jx-proof-rail__detail">源码与原创题库边界可审计</span><span class="jx-proof-rail__source">Repository evidence</span>
+            </a>
+            <a href="https://github.com/estelledc/algorithm-coach/actions/workflows/ci.yml">
+              <span class="jx-proof-rail__label">CI matrix</span><strong class="jx-proof-rail__value">Python 3.10 / 3.13</strong>
+              <span class="jx-proof-rail__detail">23 tests + repository and site checks</span><span class="jx-proof-rail__source">GitHub Actions</span>
+            </a>
+            <a href="https://github.com/estelledc/algorithm-coach/tree/main/skills/algorithm-coach">
+              <span class="jx-proof-rail__label">Agent surfaces</span><strong class="jx-proof-rail__value">Codex · Claude · TRAE</strong>
+              <span class="jx-proof-rail__detail">同一 Skill 源码，可安装和发现</span><span class="jx-proof-rail__source">Install contract</span>
+            </a>
+            <a href="https://github.com/estelledc/algorithm-coach/blob/main/docs/roadmap.md">
+              <span class="jx-proof-rail__label">Learning evidence</span><strong class="jx-proof-rail__value">Pending</strong>
+              <span class="jx-proof-rail__detail">真人训练已开始，尚无公开 outcome</span><span class="jx-proof-rail__source">Honest limitation</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="jx-section jx-container" id="how-it-works" aria-labelledby="loop-title">
+        <div class="coach-section-heading">
+          <p class="jx-eyebrow"><span>Core loop</span><span class="jx-eyebrow__rule"></span></p>
+          <h2 id="loop-title">一条完整的思考证据链</h2>
+          <p>目标不是每次都 AC，而是让“我为什么会做”留下可以复查和迁移的证据。</p>
+        </div>
+        <ol class="coach-loop">
+          <li><span>01</span><strong>独立尝试</strong><p>复述约束，先写暴力解和重复工作。</p></li>
+          <li><span>02</span><strong>分级提示</strong><p>每次提交新思考后，只解锁下一层。</p></li>
+          <li><span>03</span><strong>自我解释</strong><p>先说边界、不变量与自造反例，再编码。</p></li>
+          <li><span>04</span><strong>代码验证</strong><p>Runner 提供确定性事实，不替代思维评价。</p></li>
+          <li><span>05</span><strong>错因复盘</strong><p>测试失败先写根因，再修改代码。</p></li>
+          <li><span>06</span><strong>掌握更新</strong><p>如实记录提示、资料和 AI 补码。</p></li>
+          <li><span>07</span><strong>延迟迁移</strong><p>隔日闭卷重建，才检验是否真正掌握。</p></li>
+        </ol>
+      </section>
+
+      <section class="coach-install jx-section" id="install" aria-labelledby="install-title">
+        <div class="jx-container">
+          <div class="coach-section-heading">
+            <p class="jx-eyebrow"><span>Install and train</span><span class="jx-eyebrow__rule"></span></p>
+            <h2 id="install-title">从安装到一次完整训练</h2>
+            <p>一次建议预留 45–60 分钟。只使用一个 Agent，核心代码由你完成。</p>
+          </div>
+          <div class="coach-install-grid">
+            <div class="coach-terminal" aria-label="安装命令">
+              <div class="coach-terminal__bar"><span></span><span></span><span></span><strong>terminal</strong></div>
+              <pre><code><span class="coach-prompt">$</span> git clone https://github.com/estelledc/algorithm-coach.git
+<span class="coach-prompt">$</span> cd algorithm-coach
+<span class="coach-prompt">$</span> python3 scripts/install.py --dry-run
+<span class="coach-prompt">$</span> python3 scripts/install.py</code></pre>
+            </div>
+            <ol class="coach-steps">
+              <li><strong>启动</strong><p>选一个 Agent，明确不透露标签、不代写核心代码。</p></li>
+              <li><strong>回答</strong><p>给出约束、暴力解、重复工作和初始置信度。</p></li>
+              <li><strong>提示</strong><p>卡住时提交一段新的思考，再请求下一层提示。</p></li>
+              <li><strong>验证</strong><p>编码前写边界与反例；失败后先解释根因。</p></li>
+              <li><strong>复盘</strong><p>解释不变量、正确性、复杂度和易混淆模式。</p></li>
+              <li><strong>迁移</strong><p>隔日用相似但未见的题闭卷重建。</p></li>
+            </ol>
+          </div>
+          <div class="coach-agent-grid" aria-label="Agent 启动方式">
+            <article><span>Codex</span><h3><code>$algorithm-coach</code></h3><p>开始下一道算法面试训练，不要直接给答案。</p></article>
+            <article><span>Claude Code</span><h3><code>/algorithm-coach</code></h3><p>使用 Python，不透露算法模式，不代写核心代码。</p></article>
+            <article><span>TRAE CN</span><h3>自然语言点名 Skill</h3><p>“使用 algorithm-coach skill 开始训练。”本项目不声明 TRAE Slash Command。</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="jx-section jx-container" aria-labelledby="decisions-title">
+        <div class="coach-section-heading">
+          <p class="jx-eyebrow"><span>Product decisions</span><span class="jx-eyebrow__rule"></span></p>
+          <h2 id="decisions-title">四个刻意保留的约束</h2>
+        </div>
+        <div class="coach-decisions">
+          <article><span>01</span><h3>答案默认锁住</h3><p>Agent 先追问你的模型，而不是抢先展示熟悉的算法标签。</p></article>
+          <article><span>02</span><h3>提示逐级解锁</h3><p>提示必须交换新的思考证据，避免无成本地一路点到答案。</p></article>
+          <article><span>03</span><h3>正确与掌握分开</h3><p>测试通过证明这份代码的行为；独立解释与迁移才接近掌握。</p></article>
+          <article><span>04</span><h3>Agent 不自证有效</h3><p>LLM 的评价不能提升掌握阶段，证据由用户回答和确定性结果组成。</p></article>
+        </div>
+      </section>
+
+      <section class="coach-limitations jx-section" aria-labelledby="limitations-title">
+        <div class="jx-container coach-split">
+          <div class="coach-section-heading">
+            <p class="jx-eyebrow"><span>Known limitations</span><span class="jx-eyebrow__rule"></span></p>
+            <h2 id="limitations-title">现在还不能声称什么</h2>
+            <p>Site 0.0.1 是公开入口，不是效果发布会。</p>
+          </div>
+          <ul class="coach-limit-list">
+            <li><strong>学习结果待验证</strong><span>真人训练已经开始，但还没有可公开外推的 outcome。</span></li>
+            <li><strong>覆盖有限</strong><span>当前包含 6 道原创练习，以本地 Python 为主。</span></li>
+            <li><strong>不是安全沙箱</strong><span>Runner 只执行你自己编写并信任的本地代码。</span></li>
+            <li><strong>不支持并发写入</strong><span>Codex、Claude Code 与 TRAE CN 不应同时写同一状态目录。</span></li>
+            <li><strong>隐私与版权优先</strong><span>私人 attempt 不上传；仓库不复制 LeetCode 受限题面或测试。</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="jx-section jx-container" id="roadmap" aria-labelledby="roadmap-title">
+        <div class="coach-section-heading">
+          <p class="jx-eyebrow"><span>Evidence roadmap</span><span class="jx-eyebrow__rule"></span></p>
+          <h2 id="roadmap-title">版本跟随证据，而不是页面数量</h2>
+        </div>
+        <div class="coach-roadmap">
+          <article class="is-current"><span>Site 0.0.1</span><h3>公开入口</h3><p>发布使用说明、工程证据和真实限制。</p></article>
+          <article><span>Product v0.2</span><h3>真人训练</h3><p>完成一次完整训练，记录首个真实摩擦。</p></article>
+          <article><span>Product v0.3</span><h3>隔日迁移</h3><p>验证能否跨日重建同一技能。</p></article>
+          <article><span>Product v0.4</span><h3>跨 Agent</h3><p>验证 Codex 与 Claude Code 的契约一致性。</p></article>
+          <article><span>Product v0.5</span><h3>摩擦优化</h3><p>只修复训练暴露的最高优先级问题。</p></article>
+          <article><span>Site 1.0.0</span><h3>证据完整</h3><p>达到真人、迁移与跨 Agent 门槛后再发布。</p></article>
+        </div>
+        <p class="coach-verification">页面上线是 <strong>Shipped</strong>；用户掌握仍是 <strong>Pending</strong>。两条状态不会互相替代。</p>
+      </section>
+    </main>
+
+    <footer class="jx-footer">
+      <div class="jx-container">
+        <div class="jx-footer__colophon">
+          <strong>Algorithm Coach</strong>
+          <span>用户负责目标、真实训练与最终判断；Agent 负责提问、结构化反馈、工具执行与状态维护。</span>
+        </div>
+        <nav class="jx-footer__index" aria-label="页脚导航">
+          <a class="jx-return-to-hub" href="https://estelledc.github.io/">Jason Hub</a>
+          <a href="https://github.com/estelledc/algorithm-coach">GitHub</a>
+          <a href="https://github.com/estelledc/algorithm-coach/blob/main/LICENSE">MIT</a>
+        </nav>
+        <p class="jx-footer__stamp">Site 0.0.1 · Product Prototype v0.1.0 · Reviewed 2026-07-14</p>
+      </div>
+    </footer>
+  </body>
+</html>
