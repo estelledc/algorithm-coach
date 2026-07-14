@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "problems": [
+    {
+      "id": "pair-target-indices",
+      "version": 1,
+      "title": "目标和的两个位置",
+      "difficulty": 1,
+      "novelty": "baseline",
+      "source": {"kind": "original", "license": "MIT"},
+      "target_skills": ["hash-map.lookup-complement"],
+      "prerequisites": [],
+      "entrypoint": "solve",
+      "signature": "(nums, target)",
+      "prompt": "给定整数列表 nums 和整数 target。恰好存在一组答案，请返回两个不同元素的升序下标，使对应元素之和等于 target。",
+      "constraints": ["2 <= len(nums) <= 100000", "下标必须升序", "不能重复使用同一元素"],
+      "hints": [
+        "当你站在当前位置时，真正需要知道的是过去的哪些信息？",
+        "能否把‘我需要的另一个值’变成一次快速查询？",
+        "尝试一边扫描，一边维护已经见过的值到下标的映射。",
+        "先查询 complement，再写入当前值；想想顺序为什么重要。",
+        "完整思路：单次扫描。对每个值先计算 target-value，若已见则返回旧下标和当前下标，否则记录当前值。"
+      ],
+      "public_cases": [
+        {"name": "basic", "args": [[13, -2, 6, 21], 19], "expected": [0, 2]},
+        {"name": "middle", "args": [[8, 1, 14, 5], 19], "expected": [2, 3]}
+      ],
+      "hidden_cases": [
+        {"name": "negative", "args": [[-9, 4, 12, 7], 3], "expected": [0, 2]},
+        {"name": "later-pair", "args": [[6, 17, 3, 25, 10], 28], "expected": [2, 3]}
+      ]
+    },
+    {
+      "id": "pair-difference-indices",
+      "version": 1,
+      "title": "固定差值的两个位置",
+      "difficulty": 2,
+      "novelty": "near_transfer",
+      "source": {"kind": "original", "license": "MIT"},
+      "target_skills": ["hash-map.lookup-complement"],
+      "prerequisites": [{"skill": "hash-map.lookup-complement", "min_stage": "independent"}],
+      "entrypoint": "solve",
+      "signature": "(nums, distance)",
+      "prompt": "给定整数列表 nums 和非负整数 distance。恰好存在一组答案，请返回两个不同元素的升序下标，使两数绝对差等于 distance。",
+      "constraints": ["2 <= len(nums) <= 100000", "distance >= 0", "下标必须升序"],
+      "hints": [
+        "扫描到当前值时，过去出现过哪些值会形成答案？",
+        "绝对差会产生几个可能的查询方向？distance=0 时有什么不同？",
+        "维护已见值到最早下标的映射，并查询 value-distance 与 value+distance。",
+        "先查询再写入，避免 distance=0 时重复使用当前元素。",
+        "完整思路：单次扫描；对当前 value 查询两个候选补值，命中即返回旧下标与当前下标，否则记录 value。"
+      ],
+      "public_cases": [
+        {"name": "positive", "args": [[2, 9, 15, 31], 6], "expected": [1, 2]},
+        {"name": "zero", "args": [[6, 1, 9, 6], 0], "expected": [0, 3]}
+      ],
+      "hidden_cases": [
+        {"name": "negative-value", "args": [[-8, 3, 17], 11], "expected": [0, 1]},
+        {"name": "later", "args": [[13, 4, 29, 18], 5], "expected": [0, 3]}
+      ]
+    },
+    {
+      "id": "first-true-index",
+      "version": 1,
+      "title": "第一个成立的位置",
+      "difficulty": 1,
+      "novelty": "baseline",
+      "source": {"kind": "original", "license": "MIT"},
+      "target_skills": ["binary-search.boundary-invariant"],
+      "prerequisites": [],
+      "entrypoint": "solve",
+      "signature": "(flags)",
+      "prompt": "给定一个先全为 false、后全为 true 的布尔列表 flags，返回第一个 true 的下标；若不存在则返回 -1。",
+      "constraints": ["0 <= len(flags) <= 1000000", "列表满足单调性"],
+      "hints": [
+        "答案左边和右边分别满足什么性质？",
+        "能否让搜索区间始终包含所有可能答案？",
+        "考虑维护左闭右开区间，并把 true 一侧向左收缩。",
+        "循环结束时 left==right；还需要判断它是否越界或确实为 true。",
+        "完整思路：在 [left,right) 上二分；mid 为 true 时 right=mid，否则 left=mid+1；结束后做存在性检查。"
+      ],
+      "public_cases": [
+        {"name": "middle", "args": [[false, false, true, true]], "expected": 2},
+        {"name": "none", "args": [[false, false]], "expected": -1}
+      ],
+      "hidden_cases": [
+        {"name": "first", "args": [[true, true]], "expected": 0},
+        {"name": "empty", "args": [[]], "expected": -1}
+      ]
+    },
+    {
+      "id": "last-false-index",
+      "version": 1,
+      "title": "最后一个不成立的位置",
+      "difficulty": 2,
+      "novelty": "near_transfer",
+      "source": {"kind": "original", "license": "MIT"},
+      "target_skills": ["binary-search.boundary-invariant"],
+      "prerequisites": [{"skill": "binary-search.boundary-invariant", "min_stage": "independent"}],
+      "entrypoint": "solve",
+      "signature": "(flags)",
+      "prompt": "给定一个先全为 false、后全为 true 的布尔列表 flags，返回最后一个 false 的下标；若不存在则返回 -1。",
+      "constraints": ["0 <= len(flags) <= 1000000", "列表满足单调性"],
+      "hints": [
+        "它与‘第一个 true’之间有什么严格关系？",
+        "先找到分界点，再处理全 true、全 false 和空列表会怎样？",
+        "可以复用 first-true 的边界不变量，而不是另背一套模板。",
+        "若第一个 true 的位置为 k，那么候选答案是 k-1；不存在 true 时答案是什么？",
+        "完整思路：二分求 first true；若结果为 0 返回 -1，否则返回 first_true-1；全 false 时 first_true=len(flags)。"
+      ],
+      "public_cases": [
+        {"name": "middle", "args": [[false, false, true, true]], "expected": 1},
+        {"name": "all-true", "args": [[true, true]], "expected": -1}
+      ],
+      "hidden_cases": [
+        {"name": "all-false", "args": [[false, false]], "expected": 1},
+        {"name": "empty", "args": [[]], "expected": -1}
+      ]
+    },
+    {
+      "id": "longest-distinct-span",
+      "version": 1,
+      "title": "最长无重复片段",
+      "difficulty": 1,
+      "novelty": "baseline",
+      "source": {"kind": "original", "license": "MIT"},
+      "target_skills": ["sliding-window.validity-invariant"],
+      "prerequisites": [],
+      "entrypoint": "solve",
+      "signature": "(text)",
+      "prompt": "给定字符串 text，返回其中不含重复字符的最长连续片段长度。",
+      "constraints": ["0 <= len(text) <= 200000", "按 Python 字符处理"],
+      "hints": [
+        "当右边加入新字符后，什么条件会让当前片段失效？",
+        "左边界需要后退吗？为什么？",
+        "维护一个始终合法的窗口；失效时只向右移动左边界。",
+        "记录字符最近下标，可让 left 直接跳到重复位置之后，但不能向左回退。",
+        "完整思路：右指针扫描；若字符最近位置 >= left，则 left 跳到最近位置+1；更新最近位置和最大窗口长度。"
+      ],
+      "public_cases": [
+        {"name": "repeat", "args": ["abcaefg"], "expected": 6},
+        {"name": "empty", "args": [""], "expected": 0}
+      ],
+      "hidden_cases": [
+        {"name": "same", "args": ["zzzz"], "expected": 1},
+        {"name": "overlap", "args": ["uvvwxuy"], "expected": 5}
+      ]
+    },
+    {
+      "id": "longest-two-kinds-span",
+      "version": 1,
+      "title": "最多两类字符的最长片段",
+      "difficulty": 2,
+      "novelty": "near_transfer",
+      "source": {"kind": "original", "license": "MIT"},
+      "target_skills": ["sliding-window.validity-invariant"],
+      "prerequisites": [{"skill": "sliding-window.validity-invariant", "min_stage": "independent"}],
+      "entrypoint": "solve",
+      "signature": "(text)",
+      "prompt": "给定字符串 text，返回最多包含两种不同字符的最长连续片段长度。",
+      "constraints": ["0 <= len(text) <= 200000", "片段必须连续"],
+      "hints": [
+        "当前窗口的合法条件是什么？加入字符后何时必须收缩？",
+        "窗口内需要维护的是字符是否出现，还是准确计数？",
+        "用频次表维护窗口；种类数超过 2 时移动 left 并删除计数归零的字符。",
+        "每轮收缩结束后窗口重新合法，此时才能更新最大长度。",
+        "完整思路：right 扩张并加频次；while 种类数>2，减少 left 字符频次并清零删除；更新合法窗口最大长度。"
+      ],
+      "public_cases": [
+        {"name": "basic", "args": ["xyyxxz"], "expected": 5},
+        {"name": "empty", "args": [""], "expected": 0}
+      ],
+      "hidden_cases": [
+        {"name": "long-tail", "args": ["rstuutt"], "expected": 5},
+        {"name": "single", "args": ["k"], "expected": 1}
+      ]
+    }
+  ]
+}

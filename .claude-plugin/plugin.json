@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "algorithm-coach",
+  "displayName": "Algorithm Coach",
+  "version": "0.1.0",
+  "description": "Evidence-driven local coaching for algorithm interview practice",
+  "author": {
+    "name": "estelledc"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/estelledc/algorithm-coach",
+  "keywords": ["algorithms", "interview", "learning", "practice"],
+  "skills": "./skills/"
+}

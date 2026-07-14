@@ -1,0 +1,23 @@
+{
+  "name": "algorithm-coach",
+  "version": "0.1.0",
+  "description": "Evidence-driven local coaching for algorithm interview practice",
+  "author": {
+    "name": "estelledc"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/estelledc/algorithm-coach",
+  "skills": "./skills/",
+  "keywords": ["algorithms", "interview", "learning", "practice"],
+  "interface": {
+    "displayName": "Algorithm Coach",
+    "shortDescription": "Practice algorithm interviews without answer-first coaching.",
+    "longDescription": "A local, evidence-driven algorithm interview coach with Socratic prompts, deterministic Python tests, debriefs, mastery stages, and delayed transfer practice.",
+    "developerName": "estelledc",
+    "category": "Education",
+    "capabilities": [],
+    "defaultPrompt": [
+      "Start my next algorithm interview practice without giving me the answer."
+    ]
+  }
+}

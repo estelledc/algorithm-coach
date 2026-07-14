@@ -1,0 +1,126 @@
+# Algorithm Coach
+
+一个面向 Codex 与 Claude Code 的本地算法面试教练。它不替你快速产出题解，而是训练并验证这条完整链路：
+
+```text
+澄清约束 → 暴力解 → 找重复工作 → 建立不变量 → 编码 → 自造反例 → 复杂度 → 延迟迁移
+```
+
+当前状态：`Prototype v0.1.0`、公开 MIT、`learning outcome pending`。
+
+当前版本是 A0 产品原型：运行时只依赖 Python 标准库，包含 6 道原创练习、分级提示、本地判题、双轴画像和到期复习。它不是在线 Judge，也不是安全代码沙箱。公开仓库位于 [estelledc/algorithm-coach](https://github.com/estelledc/algorithm-coach)。
+
+## 为什么是独立仓库
+
+- Skill、确定性 CLI、题库和测试需要独立版本与 CI。
+- 个人 attempt 和掌握画像不应绑定某个笔记仓库或插件缓存。
+- Codex 与 Claude Code 可以共享同一个 skill 源码和状态目录。
+- 后续可以单独演进题库、状态 schema、评测和插件分发，而不污染宿主项目。
+
+唯一 skill 源码位于 [`skills/algorithm-coach/`](skills/algorithm-coach/SKILL.md)。`.codex-plugin/` 与 `.claude-plugin/` 只是分发清单，不复制实现。
+
+## 安装
+
+直接安装保留简洁调用名：Codex 使用 `$algorithm-coach`，Claude Code 使用 `/algorithm-coach`。
+
+```bash
+git clone https://github.com/estelledc/algorithm-coach.git
+cd algorithm-coach
+python3 scripts/install.py --dry-run
+python3 scripts/install.py
+```
+
+安装器会把同一个 skill 目录链接到：
+
+- Codex：`~/.agents/skills/algorithm-coach`
+- Claude Code：`~/.claude/skills/algorithm-coach`
+
+它不会覆盖已有文件或不同来源的 symlink。移动 clone 后需要重新安装。安装器目前主要验证 macOS/Linux 的 symlink 工作流；Windows 状态路径已定义，但安装方式仍待实机验证。
+
+若要开发 Claude Code 插件，在仓库根目录执行 `claude --plugin-dir .`；插件模式下命令带命名空间。
+
+官方依据：[Codex Skills](https://developers.openai.com/codex/skills)、[Claude Code Skills](https://code.claude.com/docs/en/slash-commands)、[Claude Code Plugins](https://code.claude.com/docs/en/plugins)。
+
+## 开始训练
+
+在 Agent 中说：
+
+```text
+用 algorithm-coach 开始下一道算法面试训练，不要直接给答案。
+```
+
+也可以直接使用确定性 CLI：
+
+```bash
+python3 skills/algorithm-coach/scripts/coach.py init
+python3 skills/algorithm-coach/scripts/coach.py next
+python3 skills/algorithm-coach/scripts/coach.py start
+```
+
+常用命令：
+
+```bash
+python3 skills/algorithm-coach/scripts/coach.py active
+python3 skills/algorithm-coach/scripts/coach.py hint --reflection "我写了暴力解，并定位到重复查找发生在哪里"
+python3 skills/algorithm-coach/scripts/coach.py submit
+python3 skills/algorithm-coach/scripts/coach.py status
+python3 skills/algorithm-coach/scripts/coach.py due
+```
+
+`start` 会为一次练习生成 `attempt.md`、`solution.py`、`session.json` 和复盘模板。Agent 负责追问与反馈，CLI 负责选题、测试、事实记录和画像重建。
+
+## 运行状态
+
+状态目录优先级：
+
+1. 命令行 `--home`
+2. 环境变量 `ALGORITHM_COACH_HOME`
+3. 系统用户数据目录
+
+默认位置：
+
+- macOS：`~/Library/Application Support/algorithm-coach`
+- Linux：`${XDG_DATA_HOME:-~/.local/share}/algorithm-coach`
+- Windows：`%LOCALAPPDATA%/algorithm-coach`
+
+状态不写进 skill、插件缓存或当前业务仓库。CLI 使用原子文件替换，但当前没有跨进程锁；不要让两个 Agent 同时写同一状态目录。
+
+## 掌握证据
+
+画像采用阶段门：
+
+```text
+unseen → exposed → scaffolded → independent → retained → transferable
+```
+
+- 看过完整思路或由 AI 补码，只能算 `exposed`。
+- 借助结构提示完成，最多算 `scaffolded`。
+- 低提示、测试通过且能解释不变量，才可能算 `independent`。
+- 至少隔一天闭卷重建，才可能到 `retained`。
+- 未见变式中独立成功，才可能到 `transferable`。
+
+`confidence` 只是调度启发式，不是掌握率。题目难度单独记录，避免把“会不会”和“能做多难”混成一个分数。
+
+## 开发与验证
+
+需要 Python 3.10+：
+
+```bash
+python3 -m pip install -r requirements-dev.txt
+make check
+```
+
+`make check` 覆盖仓库结构、可移植性、CLI smoke 和 pytest。Agent 行为仍需独立前向测试，例如“首次开题不泄露标签”和“用户索要代码时不越过教练门禁”。
+
+研究依据见 [`docs/research/techspar.md`](docs/research/techspar.md)，可执行训练平台对标见 [`docs/research/open-source-benchmarks.md`](docs/research/open-source-benchmarks.md)，有限版本门见 [`docs/roadmap.md`](docs/roadmap.md)，未来 GitHub Pages 约束见 [`docs/site-brief.md`](docs/site-brief.md)。页面会等到真实训练、隔日迁移和跨 Agent 验证完成后再实现。
+
+## 安全与版权边界
+
+- runner 只运行你自己编写并信任的 Python；超时与子进程不等于安全沙箱。
+- “隐藏测试”只是不在交互中展示输入，文件仍在本机可读。
+- 题库使用原创题面；不要提交 LeetCode 完整题面或受限测试数据。
+- 不把 Agent 生成的代码、解释或文档当作用户掌握证据。
+
+## License
+
+本仓库采用 [MIT License](LICENSE)。TechSpar 只作为有出处的设计研究对象；本项目没有复制其代码、题库、提示词或资产，边界见 [`docs/research/techspar.md`](docs/research/techspar.md)。

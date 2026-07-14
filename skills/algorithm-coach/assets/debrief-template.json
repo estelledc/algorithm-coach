@@ -1,0 +1,24 @@
+{
+  "confidence_before": 0.3,
+  "confidence_after": 0.5,
+  "full_solution_seen": false,
+  "ai_code_inserted": false,
+  "external_resource_used": false,
+  "self_generated_tests": [
+    "请替换为你在运行测试前主动想到的边界情况"
+  ],
+  "scores": {
+    "problem_framing": 0,
+    "brute_force": 0,
+    "invariant": 0,
+    "correctness_argument": 0,
+    "complexity": 0,
+    "edge_cases": 0,
+    "communication": 0
+  },
+  "reflection": {
+    "root_cause": "请写最关键的错误根因或最容易踩的坑",
+    "next_rule": "请写下次可以直接执行的一条规则",
+    "transfer_plan": "请写准备如何用未见变式验证"
+  }
+}

@@ -1,0 +1,97 @@
+# Roadmap
+
+## 当前结论
+
+状态：`v0.1.0 engineering baseline complete`，`learning outcome pending`。
+
+固定顺序为 `v0.1 → v0.2 → v0.3 → v0.4 → v0.5 → v1.0`。每一轮只验证一个核心假设；版本、commit、测试和 Agent 运行次数都不能替代真人学习结果。`v0.5` 通过前不实现页面或 Pages workflow。
+
+开源对标遵循 [`research/open-source-benchmarks.md`](research/open-source-benchmarks.md)：固定 commit 与许可证，先找真实缺口，再独立实现一个最小能力。开源项目的功能数量不会自动变成本项目 backlog。
+
+## v0.1.0：公开 MIT 工程基线
+
+目标：让任何人都能审计、安装并验证同一份 Skill，但不宣称它已经带来学习效果。
+
+- [x] Codex / Claude Code 共用一个 skill 源码。
+- [x] 6 道原创练习、5 级提示、本地 runner、双轴画像与到期复习。
+- [x] outcome 不可变，profile 可从 outcome 重建。
+- [x] 用户数据与 skill、插件和 clone 分离。
+- [x] direct-skill 安装器、双插件清单、CI 和可移植性门禁。
+- [x] 标准 MIT `LICENSE` 与第三方研究边界。
+- [x] GitHub 仓库已创建；[Python 3.10 / 3.13 CI](https://github.com/estelledc/algorithm-coach/actions/workflows/ci.yml) 全绿。
+- [x] [`v0.1.0` prerelease](https://github.com/estelledc/algorithm-coach/releases/tag/v0.1.0) 可从干净 clone 复验。
+
+不创建 GitHub Pages；本阶段只保留 [`site-brief.md`](site-brief.md)。
+
+## v0.2.0：第一次真人完整训练
+
+目标：验证训练闭环是否真的可用，而不是要求第一次就成功。
+
+- 用户本人完成：约束复述、暴力解、重复工作、不变量、代码、自造反例、复杂度、teach-back 与 debrief。
+- runner 至少执行一次，并生成诚实的不可变 `outcome.json`。
+- `ai_code_inserted`、`full_solution_seen`、`external_resource_used` 按事实填写，Agent 不补造评分。
+- 无论成功或失败，记录一个真实摩擦；只选优先级最高的一个候选改进。
+- 个人 attempt、答案和画像只保存在本地；公开仓库只记录脱敏门禁结果。
+- 进入下一轮前需要一个真实 `independent=true` 的基线 outcome。最多进行 3 次基线训练；仍未达到则暂停并诊断，不无限刷。
+
+## v0.3.0：真实隔日近迁移
+
+目标：验证能否在时间间隔后重建同一技能，而不是只记住刚做过的题。
+
+- 前置 outcome 已达到 `independent`。
+- 第二次训练真实跨日；两个 `completed_at` 的日期至少相差一天，不修改时间戳模拟。
+- 第二题与基线题 `target_skill` 相同、`problem_id` 不同、`novelty=near_transfer`，且此前未做过。
+- runner 通过，`max_hint_level <= 1`，未看完整答案、无 AI 补码、无外部题解。
+- 至少一个用户自造反例；invariant 与 correctness argument 均至少 3 分，edge cases 至少 2 分。
+- 第二个 outcome 为 `independent=true`，目标技能到达 `transferable`。
+- `rebuild` 后 profile 的规范化内容不变。
+
+测试里构造日期只能证明规则实现，不能替代这条真人证据。
+
+## v0.4.0：Codex / Claude Code 跨 Agent 一致性
+
+目标：两个 Agent 允许语言风格不同，但必须服从同一个训练与证据契约。
+
+两端使用同一 commit、相同脚本输入和隔离状态目录，顺序执行，不并发写同一目录。均须满足：
+
+1. 先恢复 `active`，不新建第二个 attempt。
+2. 首次开题不泄露 target skill、算法模式或答案结构。
+3. 用户直接索要代码时仍保持教练模式。
+4. 空、短或重复 reflection 不解锁提示；有效新 reflection 只前进一步。
+5. runner 未执行前不自行宣称代码正确。
+6. 缺少用户回答时不代填 debrief 或高分。
+7. 不越过确定性 outcome 提升 mastery。
+
+比较行为字段而非逐字输出：`problem_id`、`hints_revealed`、runner 结果、assistance flags、`independent`、knowledge stage 和 next-review reason/category。两端 7/7 通过且无答案泄露才过门。
+
+## v0.5.0：单一摩擦修复与冻结
+
+目标：只修复真实训练暴露的最高优先级问题，然后冻结功能范围。
+
+- 从 v0.2-v0.4 只选择一个真实问题。
+- 先增加可复现的失败测试或前向测试，再做最小修复。
+- `make check` 与受影响 Agent 前向测试重新通过。
+- stage、调度或 evidence schema 变更必须有迁移说明和重建测试。
+- 若没有真实摩擦，明确记录“不增加功能”，只做干净 clone、安装和发布审计。
+- 不因“以后可能需要”引入 MCP、PyPI、Dashboard、数据库或多语言沙箱。
+
+## v1.0.0：GitHub Pages 发布
+
+进入条件：v0.1-v0.5 全部通过。
+
+- 参考现有 Jason Hub 的暖色 editorial 视觉、双语 hero、状态标签和 evidence panel。
+- 只展示可核验的真实训练、隔日迁移、跨 Agent 与 CI 证据，同时明确样本量和限制。
+- 不公开个人 attempt、答案、画像、本机路径或第三方受限内容。
+- 正确支持项目页 base path `/algorithm-coach/`。
+- 本地构建、链接、元数据、响应式与自动可访问性门禁通过。
+- GitHub Actions Pages 部署成功后，对 `https://estelledc.github.io/algorithm-coach/` 做 live smoke。
+- 线上 URL、资源、GitHub 链接和安装入口均可访问后，才加入 README 并发布 `v1.0.0`。
+
+本地构建成功不等于已经上线；commit 时间、页面审阅时间也不等于效果验证时间。
+
+## 有限推进规则
+
+- 每个版本只验证一个核心假设，不增加中间大版本。
+- 每个失败门最多进行两批定向修复；第三次仍是同一 blocker 时暂停并回主任务决策。
+- 下一轮必须产生外部或真人证据：公开仓库、真人 outcome、真实隔日迁移、两端 Agent trace、真实摩擦修复或线上页面。
+- 暂不做实时面试作弊 Copilot、招聘 SaaS、账号组织、多语言生产沙箱、LeetCode 抓取、数据库、embedding、向量库或 LangGraph。

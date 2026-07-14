@@ -1,0 +1,11 @@
+.coach/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+__pycache__/
+*.py[cod]
+.DS_Store
+dist/
+build/
