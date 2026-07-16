@@ -16,6 +16,7 @@ PORTABILITY_DENYLIST = (
     "intern" + "-journal",
     ".ai-harness",
     "explorations/_active",
+    "explorations/own",
     ".claude/skills/shared",
 )
 TEXT_SUFFIXES = {".md", ".py", ".json", ".yaml", ".yml", ".toml", ".txt"}
