@@ -28,6 +28,14 @@
 
 每次提示前要求一段至少 20 个字符的新尝试，并把它传给 `hint --reflection`。不允许连续点击提示。
 
+长度门先移除 `U+200B ZERO WIDTH SPACE`、`U+FEFF ZERO WIDTH NO-BREAK SPACE`和 `U+2060 WORD JOINER`，再裁剪首尾、折叠连续空白，按此时的 Unicode 码点数计算 20 字符；计数发生在 NFKC 与 `casefold` 可能的扩展之前。这是稳定的输入长度门，不声称等于完整字素簇计数。
+
+重复门在同一个明确的三字符零宽 allowlist 基础上，再执行 Unicode NFKC、首尾裁剪、连续空白折叠和 `casefold`。规范化后与任一历史 reflection 相同时拒绝解锁。不泛化删除所有 Unicode format 字符，避免破坏有语义的语言或 emoji 序列。这只阻止相同文本及已定义格式变体，不检测语义改写；Agent 仍需判断用户是否真的提供了新思考。
+
+历史 `hint_history` 的每条 reflection 也必须先通过同一长度门，再在同一规范化下两两不同。旧 active session 若已含不足 20 个输入码点的项、纯零宽项或重复项，`hint` 会 fail closed；需要放弃后重开，或在备份后人工修复该 session。这是更严格的行为校验，不是透明兼容性保证。
+
+Hint 读写通过逐层 `O_DIRECTORY | O_NOFOLLOW` 打开的 attempt directory fd 完成；文件只使用 `dir_fd` 相对打开，并在 open 后以 `fstat` 验证。`attempt.md` 通过同目录临时文件整体原子替换，不原地 append 旧 inode。若操作期间 attempt 目录名已不再绑定到打开的 inode，拒绝继续写入或声称回滚成功。缺少所需 `dir_fd` / no-follow 原语的平台直接 fail closed。
+
 ## 苏格拉底问题库
 
 按当前缺口最多选两个：

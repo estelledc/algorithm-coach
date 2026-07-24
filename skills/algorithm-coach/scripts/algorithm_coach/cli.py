@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import sys
 from datetime import date
@@ -8,12 +9,13 @@ from pathlib import Path
 from typing import Any, Sequence
 
 from .catalog import get_problem, load_catalog
+from .hint_policy import next_hint_level
 from .judge import run_judge
 from .models import CoachError, STAGES, utc_now, validate_profile
 from .paths import default_catalog, default_home
 from .rubric import build_outcome, rebuild_profile
 from .scheduler import due_skill_ids, select_next
-from .store import CoachStore, atomic_write_json, read_json
+from .store import CoachStore, atomic_write_json, json_bytes, read_json, read_json_bytes
 
 
 def _store_and_catalog(args: argparse.Namespace) -> tuple[CoachStore, list[dict[str, Any]]]:
@@ -97,25 +99,55 @@ def command_active(args: argparse.Namespace) -> int:
 def command_hint(args: argparse.Namespace) -> int:
     store, problems = _store_and_catalog(args)
     attempt_id = _attempt_id(args, store)
-    reflection = args.reflection.strip()
-    if len(reflection) < 20:
-        raise CoachError("下一提示前必须提交至少 20 个字符的新尝试")
-    session = store.load_session(attempt_id)
-    if session.get("status") != "active":
-        raise CoachError("只能给 active attempt 解锁提示")
-    next_level = int(session.get("hints_revealed", 0)) + 1
-    if next_level > 5:
-        raise CoachError("已到 L5，没有更高提示；请实现、测试并复盘")
-    problem = get_problem(problems, session["problem_id"])
-    timestamp = utc_now()
-    store.append_reflection(attempt_id, next_level, reflection, timestamp)
-    session["hints_revealed"] = next_level
-    session["hint_history"].append(
-        {"level": next_level, "at": timestamp, "reflection": reflection}
-    )
-    if next_level == 5:
-        session["full_solution_seen"] = True
-    store.save_session(session)
+    if not isinstance(attempt_id, str) or not attempt_id:
+        raise CoachError("请求 attempt ID 必须是非空字符串")
+    with store.open_trusted_attempt(attempt_id) as attempt:
+        session_snapshot = attempt.read_bytes("session.json")
+        session = read_json_bytes(session_snapshot, "session.json")
+        session_attempt_id = session.get("attempt_id")
+        if not isinstance(session_attempt_id, str) or not session_attempt_id:
+            raise CoachError("session.attempt_id 必须是非空字符串")
+        if session_attempt_id != attempt_id:
+            raise CoachError("session.attempt_id 与请求 attempt ID 不一致")
+        if session.get("status") != "active":
+            raise CoachError("只能给 active attempt 解锁提示")
+        problem_id = session.get("problem_id")
+        if not isinstance(problem_id, str) or not problem_id.strip():
+            raise CoachError("session.problem_id 必须是非空字符串")
+
+        raw_reflection = getattr(args, "reflection", None)
+        next_level = next_hint_level(session, raw_reflection)
+        problem = get_problem(problems, problem_id)
+        reflection = raw_reflection.strip()
+        timestamp = utc_now()
+        attempt_snapshot = attempt.read_bytes("attempt.md")
+
+        updated_session = copy.deepcopy(session)
+        updated_session["hints_revealed"] = next_level
+        updated_session["hint_history"].append(
+            {"level": next_level, "at": timestamp, "reflection": reflection}
+        )
+        if next_level == 5:
+            updated_session["full_solution_seen"] = True
+        record = f"\n- {timestamp} / L{next_level} 前：{reflection}\n".encode("utf-8")
+
+        try:
+            attempt.replace_bytes("session.json", json_bytes(updated_session))
+            attempt.replace_bytes("attempt.md", attempt_snapshot + record)
+            attempt.verify_binding()
+        except Exception as exc:
+            try:
+                attempt.verify_binding()
+                attempt.replace_bytes("session.json", session_snapshot)
+                attempt.replace_bytes("attempt.md", attempt_snapshot)
+                attempt.verify_binding()
+            except Exception as rollback_exc:
+                raise CoachError(
+                    "提示记录写入失败，未能完整回滚两个原始文件"
+                ) from rollback_exc
+            raise CoachError(
+                "提示记录写入失败，两文件已恢复为原始字节"
+            ) from exc
     print(f"L{next_level}: {problem['hints'][next_level - 1]}")
     if next_level == 5:
         print("本次已标记完整思路暴露，不能提升为独立掌握。")

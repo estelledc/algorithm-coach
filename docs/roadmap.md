@@ -66,6 +66,14 @@
 
 比较行为字段而非逐字输出：`problem_id`、`hints_revealed`、runner 结果、assistance flags、`independent`、knowledge stage 和 next-review reason/category。两端 7/7 通过且无答案泄露才过门。
 
+HintGate 实现备注（2026-07-23）：脚本已将“规范化后重复的 reflection 不解锁提示”下沉为确定性门禁。长度在 NFKC / `casefold` 扩展前计算；重复规范化覆盖明确的三字符零宽 allowlist、Unicode NFKC、首尾裁剪、连续空白折叠和 `casefold`。历史 reflection 也须逐条通过同一长度门后才能计入等级。语义改写检测不在范围内。本变更不增加持久化字段，不改动 session、outcome 或 profile schema，无 schema 迁移。但旧 active session 若已含过短、纯零宽或规范化后重复的历史 reflection，新校验会 fail closed，必须放弃后重开或显式修复；不声称透明兼容。
+
+提示写入前通过受信任 attempt directory fd 读取 `session.json` 与 `attempt.md` 的原始字节，然后在同一 directory fd 下创建排他临时文件、`fsync` 并原子 rename。`attempt.md` 不再修改原 inode，而是把原字节与新记录合成后整体替换；因此校验后出现的外部硬链接也不会被写入。进程内异常时，回滚使用同一受信任 directory fd 和原始字节。
+
+所有 hint 相关操作均从 home fd 开始，逐层以 `O_DIRECTORY | O_NOFOLLOW` 打开 attempts 和请求 attempt，并在每次读、替换和回滚前后比较目录项与已打开 fd 的 device/inode。文件只通过 `dir_fd` 相对打开，每次 open 后都用 `fstat` 确认普通文件。attempt ID 仍只允许单叶子名，拒绝 POSIX 分隔符、反斜杠、Windows drive / UNC 形式和越界语义。异常与回滚不跟随后续换入的 symlink；若 attempt 目录路径已改指、删除或无法证明仍对应原 inode，则 fail closed 并只报告“未能完整回滚”。
+
+两文件仍不是具有崩溃恢复能力的事务；进程崩溃、目录绑定变化、回滚本身失败，以及多 Agent 并发写同一状态目录仍在当前边界外；本轮不新增锁或事务日志。若平台缺少 `dir_fd`、`O_DIRECTORY`、`O_NOFOLLOW` 或带 directory fd 的原子 rename，相关状态操作直接 fail closed，不降级为路径 precheck 也不输出安全保证。
+
 ## v0.5.0：单一摩擦修复与冻结
 
 目标：只修复真实训练暴露的最高优先级问题，然后冻结功能范围。
