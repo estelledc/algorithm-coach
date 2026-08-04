@@ -1,7 +1,10 @@
 PYTHON ?= python3
+UV ?= uv
+CHECK_PYTHON_VERSION ?= 3.12
+CHECK_PYTHON := $(UV) run --no-project --python $(CHECK_PYTHON_VERSION) --with-requirements requirements-dev.txt python
 COACH := skills/algorithm-coach/scripts/coach.py
 
-.PHONY: help install test smoke validate site-check check
+.PHONY: help install check-env test smoke validate site-check check
 
 help:
 	@$(PYTHON) $(COACH) --help
@@ -9,16 +12,19 @@ help:
 install:
 	@$(PYTHON) scripts/install.py
 
-test:
-	@$(PYTHON) -m pytest -q
+check-env:
+	@command -v "$(UV)" >/dev/null 2>&1 || { echo "ERROR: uv is required; install it from https://docs.astral.sh/uv/" >&2; exit 2; }
 
-smoke:
-	@$(PYTHON) scripts/smoke.py
+test: check-env
+	@$(CHECK_PYTHON) -m pytest -q
 
-validate:
-	@$(PYTHON) scripts/validate_repo.py
+smoke: check-env
+	@$(CHECK_PYTHON) scripts/smoke.py
 
-site-check:
-	@$(PYTHON) scripts/validate_site.py
+validate: check-env
+	@$(CHECK_PYTHON) scripts/validate_repo.py
+
+site-check: check-env
+	@$(CHECK_PYTHON) scripts/validate_site.py
 
 check: validate site-check test smoke

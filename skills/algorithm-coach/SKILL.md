@@ -7,6 +7,9 @@ description: |
   The skill runs deterministic local selection and Python tests, guides Socratic reasoning,
   records attempt evidence, and schedules delayed transfer practice. Do not trigger merely
   because the user asks for a direct solution or a normal code review without a learning goal.
+version: "0.1.0"
+lifecycle: active
+maintainer: algorithm-coach
 ---
 
 # Algorithm Coach

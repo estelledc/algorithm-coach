@@ -111,14 +111,16 @@ unseen → exposed → scaffolded → independent → retained → transferable
 
 ## 开发与验证
 
-需要 Python 3.10+：
+只需要先安装 [`uv`](https://docs.astral.sh/uv/)，不需要给系统 Python 安装 pytest：
 
 ```bash
-python3 -m pip install -r requirements-dev.txt
 make check
 ```
 
-`make check` 覆盖仓库结构、可移植性、CLI smoke 和 pytest。Agent 行为仍需独立前向测试，例如“首次开题不泄露标签”和“用户索要代码时不越过教练门禁”。
+`make check` 固定通过 `uv` 使用 Python 3.12 和 `requirements-dev.txt` 的隔离环境，覆盖仓库结构、
+可移植性、CLI smoke 和 pytest；不会依赖或污染 Homebrew / 系统 Python。需要验证其他兼容版本时，
+可显式传入 `CHECK_PYTHON_VERSION=3.13`。Agent 行为仍需独立前向测试，例如“首次开题不泄露标签”
+和“用户索要代码时不越过教练门禁”。
 
 研究依据见 [`docs/research/techspar.md`](docs/research/techspar.md)，可执行训练平台对标见 [`docs/research/open-source-benchmarks.md`](docs/research/open-source-benchmarks.md)，有限版本门见 [`docs/roadmap.md`](docs/roadmap.md)，GitHub Pages 双轨版本约束见 [`docs/site-brief.md`](docs/site-brief.md)。当前 `Site 0.0.1` 只展示可复验工程事实和使用方法；证据完整的 `Site 1.0.0` 仍需等待真人训练、隔日迁移和跨 Agent 验证。
 
