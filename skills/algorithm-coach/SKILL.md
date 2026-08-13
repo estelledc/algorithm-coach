@@ -7,9 +7,13 @@ description: |
   The skill runs deterministic local selection and Python tests, guides Socratic reasoning,
   records attempt evidence, and schedules delayed transfer practice. Do not trigger merely
   because the user asks for a direct solution or a normal code review without a learning goal.
-version: "0.1.0"
-lifecycle: active
-maintainer: algorithm-coach
+  Once the user explicitly starts or continues training, writes to the default local training
+  state are normal in-scope actions; writing `learnings/` or other repository artifacts still
+  requires separate user authorization.
+metadata:
+  version: "0.1.0"
+  lifecycle: active
+  maintainer: algorithm-coach
 ---
 
 # Algorithm Coach
@@ -35,17 +39,24 @@ Claude Code 可直接使用 `${CLAUDE_SKILL_DIR}`；Codex 使用已加载 skill 
 
 默认运行态位于系统用户数据目录，可用 `ALGORITHM_COACH_HOME` 覆盖。只有用户明确指定、迁移旧状态或隔离测试时才使用 `--home <path>`。状态不得写进 skill 或插件安装目录；Codex 与 Claude Code 共用同一状态时，同一时刻只允许一个写入者。
 
+## 触发与写入边界
+
+- 用户明确说“开始训练”“下一题”“继续”或要求进入教练模式后，创建和更新默认训练状态是完成该训练请求的正常动作，不必为各训练命令产生的默认状态写入逐次询问授权。
+- 这份授权只覆盖系统用户数据目录中的训练状态。写入 `learnings/`、`daily/` 或其他仓库工件仍需用户单独授权；延迟迁移成功后也只能先建议，不能自动落库。
+- 用户只要求直接解答算法题，或普通 code review 且没有训练目标时，不触发本 skill，也不初始化或读取训练状态。
+
 ## 模式路由
 
 | 用户意图 | 动作 |
 |---|---|
-| `/algorithm-coach`、下一题 | `init`（如需要）→ `active`；无活跃题时 `next` → `start` |
+| `/algorithm-coach`、下一题 | `init`（首次时）→ `active`；有活跃题则继续，无活跃题才执行 `next` → `start [problem-id]` |
 | 继续 | `active`，读取该 attempt 的 `attempt.md` 与 `session.json`，从未完成的思维阶段继续 |
 | 提示 | 先要求用户给出新的尝试；把原话传给 `hint --reflection`，只展示返回的下一级提示 |
 | 提交 / 跑测试 | 让用户先写自造反例，再执行 `submit`；根据失败事实追问，不直接补代码 |
-| 复盘 | 先做 teach-back，再填写 debrief JSON，执行 `debrief` |
+| 复盘 | 先做 teach-back，再填写 debrief JSON，执行 `debrief --evidence <path>` |
+| 放弃当前练习 | 确认用户确实要退出本次练习，再执行 `abandon --reason <reason>`，保留已有证据 |
 | 进度 / 掌握度 | 执行 `status`；说明阶段证据，不把 confidence 当真实百分比 |
-| 到期复习 | 执行 `due`，从到期 stable skill ID 对应的未见变式开始 |
+| 到期复习 | 先执行 `due`；要开始复习时仍先检查 `active`，无活跃题再执行 `next` → `start [problem-id]` |
 
 ## 单次训练工作流
 
