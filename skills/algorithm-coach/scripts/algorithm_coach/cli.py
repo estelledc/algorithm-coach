@@ -76,7 +76,7 @@ def command_start(args: argparse.Namespace) -> int:
     print(f"已开始: {session['attempt_id']} — {session['title']}")
     print(f"思考记录: {directory / 'attempt.md'}")
     print(f"代码: {directory / 'solution.py'}")
-    print("先完成复述、约束、暴力解和初始置信度；不要先看题库标签。")
+    print("从第一个会改变解法的决策开始：记录核心不变量、关键取舍或反例之一；不要先看题库标签。")
     return 0
 
 

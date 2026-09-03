@@ -29,12 +29,16 @@
 
 目标：验证训练闭环是否真的可用，而不是要求第一次就成功。
 
-- 用户本人完成：约束复述、暴力解、重复工作、不变量、代码、自造反例、复杂度、teach-back 与 debrief。
+- 用户本人完成：当前决策、不变量、方案取舍、代码、自造反例、正确性、复杂度、teach-back 与 debrief。
 - runner 至少执行一次，并生成诚实的不可变 `outcome.json`。
 - `ai_code_inserted`、`full_solution_seen`、`external_resource_used` 按事实填写，Agent 不补造评分。
 - 无论成功或失败，记录一个真实摩擦；只选优先级最高的一个候选改进。
 - 个人 attempt、答案和画像只保存在本地；公开仓库只记录脱敏门禁结果。
 - 进入下一轮前需要一个真实 `independent=true` 的基线 outcome。最多进行 3 次基线训练；仍未达到则暂停并诊断，不无限刷。
+
+交互门迁移说明（2026-08-27）：真人反馈表明“复述题面 → 朴素解”作为固定开场信息增益过低，因此讲解首轮改为零提问，由 Agent 先指出第一个会改变解法的关键性质；新 attempt 从“核心判断 → 不变量 → 方案取舍”起步。旧 attempt 继续有效，不修改 session、outcome 或 profile schema；`problem_framing` 与 `brute_force` rubric 字段暂为 schema 兼容而保留，但不再要求对应固定对话阶段。讲解模式不创建 attempt，也不能提升 mastery；证据训练仍必须包含用户自己的推理、反例、runner 与 teach-back。
+
+代码粒度迁移说明（2026-08-30）：真人学习 LeetCode 23 时已经理解堆合并逻辑，但在 Python `__init__` 与 ACM 脚手架处暴露前置语法缺口；一次展示完整程序及多层解释造成信息过载。因此讲解模式新增渐进代码门：一次只引入一个语法点或一个小代码片段，陌生语法出现时暂停主线，ACM 按数据结构、输入、核心循环和输出分片。只有用户明确要求整合或各片段已分别讲清时才展示完整程序。该变更不修改 attempt、session、outcome 或 profile schema，也不把局部代码曝光记作掌握证据。
 
 ## v0.3.0：真实隔日近迁移
 

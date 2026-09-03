@@ -572,3 +572,25 @@ def test_existing_outcome_repairs_partial_debrief_state(tmp_path: Path) -> None:
     assert repaired_session["status"] == "completed"
     assert repaired_profile["active_attempt"] is None
     assert len(repaired_profile["history"]) == 1
+
+
+def test_start_scaffolds_decisive_reasoning(tmp_path: Path, capsys) -> None:
+    home = tmp_path / "coach"
+    prefix = ["--home", str(home)]
+
+    assert main([*prefix, "start", "first-true-index"]) == 0
+
+    output = capsys.readouterr().out
+    profile = json.loads((home / "profile.json").read_text(encoding="utf-8"))
+    attempt_path = home / "attempts" / profile["active_attempt"] / "attempt.md"
+    attempt = attempt_path.read_text(encoding="utf-8")
+
+    assert "题意复述" not in output
+    assert "暴力解" not in output
+    assert "第一个会改变解法的决策" in output
+    assert "核心不变量" in output
+    assert "## 1. 核心判断" in attempt
+    assert "## 2. 核心不变量 / 状态定义" in attempt
+    assert "## 3. 方案取舍与复杂度" in attempt
+    assert "用自己的话复述" not in attempt
+    assert "暴力解" not in attempt

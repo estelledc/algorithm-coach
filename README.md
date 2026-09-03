@@ -3,7 +3,7 @@
 一个面向 Codex、Claude Code 与 TRAE CN 的本地算法面试教练。它不替你快速产出题解，而是训练并验证这条完整链路：
 
 ```text
-澄清约束 → 暴力解 → 找重复工作 → 建立不变量 → 编码 → 自造反例 → 复杂度 → 延迟迁移
+定位真正决策 → 建立不变量 → 比较方案取舍 → 编码 → 自造反例 → 正确性与复杂度 → 延迟迁移
 ```
 
 当前状态：`Prototype v0.1.0`、公开 MIT、`learning outcome pending`。
@@ -45,6 +45,10 @@ TRAE CN 需要在“设置 → 技能与命令”中开启“启用 `.agents` �
 
 ## 开始训练
 
+说“带我学习这道题”时，Skill 首轮默认不提问：先指出第一个会改变解法的关键性质，再讲不变量、方案取舍与实现陷阱。题面能直接看出的事实由 Agent 压缩说明，不要求用户复述、先交朴素解或汇报主观卡点。只有明确要求闭卷训练、逐步提示、提交测试或掌握验证时，才进入下方的证据训练流程。
+
+代码讲解会依据用户已经暴露的基础渐进展开。初学者或明确反馈信息过载时，一轮只引入一个语法点或一个小代码片段；遇到陌生语法先暂停主算法。ACM 模式默认按数据结构、输入、核心算法和输出分段，不把“需要完整程序入口”误解成“必须一次展示整份代码”。
+
 在 Agent 中说：
 
 ```text
@@ -69,7 +73,7 @@ python3 skills/algorithm-coach/scripts/coach.py start
 
 ```bash
 python3 skills/algorithm-coach/scripts/coach.py active
-python3 skills/algorithm-coach/scripts/coach.py hint --reflection "我写了暴力解，并定位到重复查找发生在哪里"
+python3 skills/algorithm-coach/scripts/coach.py hint --reflection "我确定了候选状态，但还不能证明每一步都不会漏解"
 python3 skills/algorithm-coach/scripts/coach.py submit
 python3 skills/algorithm-coach/scripts/coach.py status
 python3 skills/algorithm-coach/scripts/coach.py due

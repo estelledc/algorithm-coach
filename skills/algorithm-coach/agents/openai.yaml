@@ -1,4 +1,4 @@
 interface:
   display_name: "Algorithm Coach"
-  short_description: "本地算法面试训练、确定性判题、复盘与掌握证据追踪教练"
-  default_prompt: "使用 $algorithm-coach 开始下一道算法面试训练，只给分级提示并记录掌握证据。"
+  short_description: "算法面试题讲解、训练、确定性判题、复盘与掌握证据追踪教练"
+  default_prompt: "使用 $algorithm-coach 带我学习本地题 first-true-index：给定一个先全为 false、后全为 true 的布尔列表 flags，返回第一个 true 的下标；若不存在则返回 -1。首轮直接指出第一个会改变解法的性质，不先提问。"
