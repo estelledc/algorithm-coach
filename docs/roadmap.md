@@ -40,6 +40,12 @@
 
 代码粒度迁移说明（2026-08-30）：真人学习 LeetCode 23 时已经理解堆合并逻辑，但在 Python `__init__` 与 ACM 脚手架处暴露前置语法缺口；一次展示完整程序及多层解释造成信息过载。因此讲解模式新增渐进代码门：一次只引入一个语法点或一个小代码片段，陌生语法出现时暂停主线，ACM 按数据结构、输入、核心循环和输出分片。只有用户明确要求整合或各片段已分别讲清时才展示完整程序。该变更不修改 attempt、session、outcome 或 profile schema，也不把局部代码曝光记作掌握证据。
 
+题库扩容与题解字段迁移说明（2026-09-03）：题库从 6 道扩到 103 道，覆盖 LeetCode 热题 100 的全部 100 个题号（其中 LC1 / LC35 / LC3 由已有的抽象题承担，另有 3 道近迁移变式保留）。题面为自行改写：剥离故事化叙述，只保留结构、不变量与判题契约，不收录原题面文本；每题在 prompt 末尾附原题编号与公开链接，`source` 仍为 `original` / MIT。链表题改为值列表契约，二叉树题改为层序数组含 `None` 占位，设计类题（LRU、最小栈、Trie、数据流中位数）改为“操作序列 → 结果列表”的批处理契约，以适配 runner 的 JSON 入参限制；凡本题库对原题约束有加严或放宽（如允许空输入、并列时取最左、返回方案数而非全部布局），均在 `constraints` 或 prompt 中显式标注。
+
+新增每题 `editorial` 对象（`approach` / `invariant` / `complexity` / `pitfalls` / `transfer`），作为复盘后可查阅的题解。它不是 schema 破坏性变更：`catalog.py` 与 `validate_repo.py` 不校验未知字段，旧 attempt、session、outcome 与 profile 结构不变，无需迁移。`editorial` 与 `hints[4]`（L5 完整思路）分层——hints 由 `hint` 命令按 L1→L5 阶梯发放，`editorial` 不参与提示阶梯，也不渲染进 `attempt.md`，因此不会在首次尝试前泄露算法模式；`tests/test_problem_bank.py::test_editorial_never_reaches_the_attempt_file` 对此做回归保护。该文件同时守护 hot100 题号覆盖、被其他测试绑定的 pinned ID、题解完整性、用例形状，以及“每个 prerequisite 都能由另一道题提供”这一调度可满足性不变量。
+
+调度影响：候选池从 6 道扩到 103 道，`select_next` 的未见题排序键（difficulty → novelty → id）不变，但 82 个技能中目前只有 17 个拥有两道及以上题目，因此多数技能到期时会落到“重复次数最少的巩固题”而非未见变式。这不影响既有测试与阶段门，但意味着 `transferable` 门在多数技能上暂时缺少配对变式；后续若要补齐，应优先在同一 `target_skills` 下增加 `near_transfer` 题，而不是拆分技能 ID。
+
 ## v0.3.0：真实隔日近迁移
 
 目标：验证能否在时间间隔后重建同一技能，而不是只记住刚做过的题。
